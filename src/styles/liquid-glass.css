@@ -1,0 +1,315 @@
+.app[data-glass-material="liquid"] {
+  --liquid-base: #111419;
+  --bg: var(--liquid-base);
+  --glass-sidebar-base: #1b2027;
+  --glass-card-base: #252b33;
+  --glass-control-base: #333c49;
+  --glass-underlay: color-mix(in srgb, var(--glass-color-middle) calc(var(--glass-glow-middle) * .5), var(--bg));
+  --solid-surface: color-mix(in srgb, var(--glass-card-base) 90%, var(--glass-underlay));
+  --workspace-gradient:
+    radial-gradient(ellipse at 14% 0%, color-mix(in srgb, var(--glass-color-start) var(--glass-glow-start), transparent), transparent 58%),
+    radial-gradient(ellipse at 100% 96%, color-mix(in srgb, var(--glass-color-end) var(--glass-glow-end), transparent), transparent 58%),
+    linear-gradient(var(--glass-angle), var(--bg), var(--glass-underlay));
+  --liquid-edge: rgb(255 255 255 / calc(.72 * var(--glass-border)));
+  --liquid-flare: rgb(255 255 255 / calc(.38 * var(--glass-shine)));
+  --liquid-selection: color-mix(in srgb, var(--accent) 18%, var(--glass-control-base));
+  --liquid-sheen:
+    radial-gradient(ellipse at 14% 0%, var(--liquid-flare), transparent 58%),
+    linear-gradient(165deg, rgb(255 255 255 / .08), transparent 48%, rgb(255 255 255 / .06));
+  --liquid-depth:
+    inset 0 1px 1px var(--liquid-edge),
+    inset 0 -1px 2px rgb(255 255 255 / calc(.26 * var(--glass-border))),
+    0 10px 28px rgb(6 13 26 / calc(.5 * var(--glass-shadow-depth)));
+  --glass-reflection: linear-gradient(150deg, rgb(255 255 255 / calc(.13 * var(--glass-shine))), transparent 60%);
+  --glass-elevation: inset 0 1px rgb(255 255 255 / calc(.29 * var(--glass-border))),
+    0 6px 16px rgb(6 13 26 / calc(.28 * var(--glass-shadow-depth)));
+  --liquid-flyout: color-mix(in srgb, var(--solid-surface) clamp(88%, calc(var(--glass-opacity) + 24%), 100%), transparent);
+  --liquid-table-header: color-mix(in srgb, var(--accent) 8%, var(--solid-surface));
+  --chart-tooltip-background: var(--liquid-sheen), var(--liquid-flyout);
+  --chart-tooltip-border: var(--liquid-edge);
+  --chart-tooltip-radius: 14px;
+  --chart-tooltip-shadow: var(--liquid-depth);
+  --liquid-range-track: var(--glass-reflection), var(--glass-control-base);
+  --liquid-range-thumb: var(--liquid-sheen), var(--solid-surface);
+}
+
+.app.light[data-glass-material="liquid"] {
+  --liquid-base: #f3ede5;
+  --glass-sidebar-base: #fbf7f0;
+  --glass-card-base: #fdfaf5;
+  --glass-control-base: #e9e7e5;
+  --liquid-edge: rgb(255 255 255 / calc(1.25 * var(--glass-border)));
+  --liquid-flare: rgb(255 255 255 / calc(.86 * var(--glass-shine)));
+}
+
+.app[data-glass-material="liquid"] :is(aside.sidebar, .glass-preview-sidebar, .glass-nav) {
+  background-image: var(--liquid-sheen);
+  border-color: var(--liquid-edge);
+  box-shadow: var(--liquid-depth);
+}
+
+.app[data-glass-material="liquid"] .glass-nav {
+  --nav-rim: var(--liquid-edge);
+  --nav-active: color-mix(in srgb, var(--accent) 18%, var(--surface2));
+}
+
+.app[data-glass-material="liquid"] :is(.sidebar nav button.active, .settings-tabs > button[aria-selected="true"], .glass-selection) {
+  border-radius: 999px;
+  background-color: var(--liquid-selection);
+  background-image: var(--glass-reflection);
+  box-shadow: inset 0 1px 1px var(--liquid-edge), 0 2px 5px #08112420;
+  color: var(--text);
+}
+
+.app[data-glass-material="liquid"] :is(.settings-tabs > button, .segmented, .sidebar-theme) {
+  border-radius: 999px;
+}
+
+.app[data-glass-material="liquid"] .study-timer-modes button {
+  border-radius: 999px;
+}
+
+.app[data-glass-material="liquid"] :is(.p4-dialog, .aa-md-modal) {
+  background: var(--glass-reflection), var(--glass-sticky-surface);
+  box-shadow: var(--liquid-depth);
+}
+
+.app[data-glass-material="liquid"] .focus-widget.study-floating-timer {
+  background: var(--liquid-sheen), var(--widget-surface);
+  box-shadow: var(--liquid-depth);
+}
+
+.app[data-glass-material="liquid"] :is(.p5c-tip, .study-reminder, .aa-pl-menu) {
+  background: var(--chart-tooltip-background);
+  border-color: var(--liquid-edge);
+  border-radius: var(--chart-tooltip-radius);
+  box-shadow: var(--liquid-depth);
+}
+
+.app[data-glass-material="liquid"] :is(.p5c-tip, .study-reminder, .aa-pl-menu, .recharts-default-tooltip) {
+  backdrop-filter: blur(min(4px, var(--glass-blur)));
+}
+
+/* Opaque backing keeps the cells readable when other columns scroll beneath them. */
+.app[data-glass-material="liquid"] :is(thead th, .v21-addmock .v21-table-head, .p4e-section-head),
+.app[data-glass-material="liquid"] .analytics-detail .v22-breakdown-table thead tr:first-child th:first-child {
+  background: var(--glass-reflection), var(--liquid-table-header);
+  border-bottom-color: var(--border);
+}
+.app[data-glass-material="liquid"] .analytics-detail .v22-breakdown-table tbody th {
+  background: linear-gradient(var(--liquid-row-tint, transparent), var(--liquid-row-tint, transparent)), var(--solid-surface);
+}
+.app[data-glass-material="liquid"] tbody tr:focus-within {
+  --liquid-row-tint: var(--accentbg);
+}
+.app[data-glass-material="liquid"] tbody tr:focus-within > :is(td, th) {
+  background-color: var(--liquid-row-tint);
+}
+.app[data-glass-material="liquid"] :is(.v21-addmock .v21-row:not(.v21-table-head), .p4e-section-row):is(:hover, :focus-within) {
+  background-color: var(--accentbg);
+}
+
+.app[data-glass-material="liquid"] :is(.aa-pl-detail-heading, .aa-pl-video-row, .aa-pl-add-form) {
+  background-image: var(--glass-reflection);
+  box-shadow: var(--glass-elevation);
+}
+.app[data-glass-material="liquid"] :is(.aa-pl-back, .aa-pl-quiet-btn, .aa-pl-accent-btn, .aa-pl-menu-toggle, .aa-pl-remove-video) {
+  border-radius: 999px;
+  background-image: var(--glass-reflection);
+}
+.app[data-glass-material="liquid"] .aa-pl-menu button:is(:hover, :focus-visible) {
+  background-color: var(--liquid-selection);
+}
+.app[data-glass-material="liquid"] .aa-pl-track {
+  background: var(--glass-reflection), var(--glass-control-base);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.app[data-glass-material="liquid"] .aa-pl-track > span {
+  background: var(--liquid-sheen), linear-gradient(90deg, var(--accent), var(--cyan));
+}
+.app[data-glass-material="liquid"] .aa-pl-video-check span {
+  background-image: var(--glass-reflection);
+  box-shadow: inset 0 1px var(--liquid-edge);
+}
+.app[data-glass-material="liquid"] input:is([type="checkbox"], [type="radio"]) {
+  accent-color: var(--accent);
+}
+.app[data-glass-material="liquid"] :is(input:is([type="checkbox"], [type="radio"]):enabled:hover, .aa-pl-video-check:hover span) {
+  outline: 2px solid var(--accentbg);
+  outline-offset: 2px;
+}
+.app[data-glass-material="liquid"] .glass-nav-theme-track { background-image: var(--glass-reflection); }
+.app[data-glass-material="liquid"] .glass-nav-theme-track > span {
+  background-image: var(--liquid-sheen);
+  box-shadow: inset 0 1px var(--liquid-edge), 0 1px 3px #0004;
+}
+
+@media (forced-colors: none) {
+  .app[data-glass-material="liquid"] input[type="range"] {
+    appearance: none;
+    min-height: 26px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .app[data-glass-material="liquid"] input[type="range"]::-webkit-slider-runnable-track {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--liquid-range-track);
+  }
+  .app[data-glass-material="liquid"] input[type="range"]::-moz-range-track {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--liquid-range-track);
+  }
+  .app[data-glass-material="liquid"] input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 17px;
+    height: 17px;
+    margin-top: -5px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    background: var(--liquid-range-thumb);
+    box-shadow: var(--glass-elevation);
+  }
+  .app[data-glass-material="liquid"] input[type="range"]::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 17px;
+    height: 17px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    background: var(--liquid-range-thumb);
+    box-shadow: var(--glass-elevation);
+  }
+  .app[data-glass-material="liquid"] input[type="range"]:enabled:is(:hover, :active)::-webkit-slider-thumb {
+    box-shadow: 0 0 0 3px var(--accentbg), var(--glass-elevation);
+  }
+  .app[data-glass-material="liquid"] input[type="range"]:enabled:is(:hover, :active)::-moz-range-thumb {
+    box-shadow: 0 0 0 3px var(--accentbg), var(--glass-elevation);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .app[data-glass-material="liquid"] { --liquid-flyout: var(--solid-surface); }
+  .app[data-glass-material="liquid"] :is(.p5c-tip, .study-reminder, .aa-pl-menu, .recharts-default-tooltip) {
+    backdrop-filter: none;
+  }
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .app[data-glass-material="liquid"] select::picker(select) {
+    background: var(--liquid-sheen), var(--glass-sticky-surface);
+    border-color: var(--liquid-edge);
+    border-radius: 16px;
+    box-shadow: var(--liquid-depth);
+  }
+}
+
+.glass-preview .glass-preview-sidebar,
+.glass-preview .glass-preview-card {
+  min-width: 0;
+  min-height: 112px;
+  align-content: center;
+  justify-items: stretch;
+  gap: 4px;
+}
+
+.glass-preview-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+.glass-preview-tab svg { flex: none; }
+.glass-preview-tab.glass-selection { background-color: var(--accentbg); }
+.glass-preview .glass-preview-card { padding: 12px; font-size: 12px; }
+.glass-preview-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  gap: 5px;
+  height: 46px;
+}
+.glass-preview-chart > span { border-radius: 6px 6px 2px 2px; background: var(--study-week-blue); }
+
+@media (max-width: 420px) {
+  .glass-preview { grid-template-columns: 46px minmax(0, 1fr); }
+  .glass-preview-tab { justify-content: center; padding-inline: 0; }
+  .glass-preview-tab > span { display: none; }
+}
+
+/* Keep the default surfaces still. Only the elements under the pointer repaint their reflections. */
+@media (any-hover: hover) {
+  .app[data-glass-material="liquid"] :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea):not(:disabled):is(:hover, :focus-visible) {
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+    box-shadow: inset 0 1px 0 var(--liquid-edge), 0 0 0 2px var(--accentbg);
+  }
+
+  .app[data-glass-material="liquid"] tbody tr:hover {
+    --liquid-row-tint: var(--accentbg);
+  }
+  .app[data-glass-material="liquid"] tbody tr:hover > :is(td, th) {
+    background-color: var(--liquid-row-tint);
+  }
+}
+
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) and (prefers-reduced-transparency: no-preference) {
+  .app[data-glass-material="liquid"] [data-liquid-position] { position: relative; }
+
+  .app[data-glass-material="liquid"] {
+    --liquid-pointer-light: rgb(225 240 255 / calc(.36 * var(--glass-shine)));
+    --liquid-pointer-core: rgb(255 255 255 / calc(.48 * var(--glass-shine)));
+    --liquid-hover-shadow: rgb(0 0 0 / calc(.65 * var(--glass-shadow-depth)));
+  }
+  .app.light[data-glass-material="liquid"] {
+    --liquid-pointer-light: color-mix(in srgb, var(--accent) calc(22% * var(--glass-shine)), transparent);
+    --liquid-pointer-core: rgb(255 255 255 / calc(.64 * var(--glass-shine)));
+  }
+
+  .app[data-glass-material="liquid"] [data-liquid-hover] {
+    --liquid-lens-size: clamp(110px, 24vw, 270px);
+    --liquid-lens: radial-gradient(ellipse var(--liquid-lens-size) calc(var(--liquid-lens-size) * .54) at var(--liquid-x) var(--liquid-y),
+      var(--liquid-pointer-core), var(--liquid-pointer-light) 40%, transparent 100%);
+  }
+
+  .app[data-glass-material="liquid"] [data-liquid-hover="control"] {
+    --liquid-lens-size: 58px;
+  }
+
+  .app[data-glass-material="liquid"] [data-liquid-hover]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: var(--liquid-lens);
+    opacity: .52;
+  }
+
+  .app[data-glass-material="liquid"] .p3-analytics .stats .metric[data-liquid-hover]::after {
+    background-image: var(--liquid-lens), linear-gradient(115deg, var(--aa-metric-wash), transparent 65%);
+  }
+
+  .app[data-glass-material="liquid"] [data-liquid-hover="control"]::after {
+    opacity: .76;
+  }
+
+  .app[data-glass-material="liquid"] [data-liquid-hover="surface"] {
+    box-shadow: var(--liquid-depth), 0 12px 26px -10px var(--liquid-hover-shadow);
+  }
+
+  .app[data-glass-material="liquid"] [data-liquid-hover="control"]:active::after {
+    opacity: 1;
+  }
+
+  .app[data-glass-material="liquid"] .glass-nav > button > svg {
+    transition: translate 160ms ease, scale 160ms ease;
+  }
+
+  .app[data-glass-material="liquid"] .glass-nav > button:hover > svg {
+    translate: 0 -2px;
+    scale: 1.12;
+  }
+}

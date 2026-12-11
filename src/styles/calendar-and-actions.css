@@ -1,0 +1,80 @@
+.date-field { min-width: 0; display: grid; gap: 5px; }
+.study-date-controls > .date-field { flex: 1; }
+.date-field-control { position: relative; min-width: 0; }
+.app .date-field .date-field-control > input { width: 100%; min-width: 0; padding-inline-end: 36px; }
+.date-field-control > input::-webkit-calendar-picker-indicator { display: none; }
+.app .date-field .date-field-trigger {
+  position: absolute;
+  inset-block: 3px;
+  inset-inline-end: 4px;
+  width: 28px;
+  height: auto;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+}
+.app .date-field .date-field-trigger:is(:hover, :focus-visible) { color: var(--accent); background: var(--accentbg); }
+
+.app .app-glass-dialog {
+  width: min(420px, calc(100% - 28px));
+  max-height: calc(100dvh - 28px);
+  padding: 0;
+  border: 1px solid var(--chart-tooltip-border, var(--border));
+  border-radius: 22px;
+  background: var(--surface-notice);
+  box-shadow: var(--liquid-depth, var(--glass-elevation)), 0 18px 55px #0004;
+  color: var(--text);
+}
+.app .app-glass-dialog::backdrop {
+  background: rgb(12 18 28 / .48);
+  backdrop-filter: blur(var(--glass-blur));
+}
+.app[data-reduced-transparency] .app-glass-dialog::backdrop { backdrop-filter: none; }
+.app[data-glass-material="liquid"] .app-glass-dialog[open] {
+  animation: appearance-flyout-in var(--appearance-enter) var(--appearance-ease) both;
+}
+.app .app-glass-dialog :is(form, .app-calendar-body) { padding: clamp(14px, 4vw, 22px); }
+.app-action-dialog form { display: grid; gap: 12px; margin: 0; }
+.app-action-dialog h2 { font-size: 19px; margin: 0; }
+.app-action-dialog p { color: var(--muted); margin: 0; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.5; }
+.app-action-dialog label { font-size: 12px; display: grid; gap: 5px; }
+.app-glass-dialog-actions { display: flex; justify-content: end; flex-wrap: wrap; gap: 7px; padding-top: 4px; }
+.app .app-glass-dialog-actions > button { border-radius: 999px; min-height: 35px; padding: 6px 13px; }
+.app .app-action-dialog [data-destructive] { background: var(--danger); color: #13151a; }
+.app.light .app-action-dialog [data-destructive] { color: #fff; }
+
+.app .app-calendar { width: min(350px, calc(100% - 24px)); }
+.app-calendar-body { display: grid; gap: 10px; }
+.app-calendar-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.app-calendar-heading strong { font-size: 15px; overflow-wrap: anywhere; }
+.app .app-calendar-heading button { width: 33px; height: 33px; padding: 0; justify-content: center; }
+.app-calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; text-align: center; }
+.app-calendar-grid > span { color: var(--muted); font-size: 10px; font-weight: 650; padding-block: 3px; }
+.app .app-calendar-grid button {
+  height: 33px;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.app .app-calendar-grid button[data-other-month] { color: var(--muted); }
+.app .app-calendar-grid button[aria-current="date"] { border-color: var(--accent); }
+.app .app-calendar-grid button:hover { background: var(--accentbg); }
+.app .app-calendar-grid button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) {
+  .app[data-glass-material="liquid"] .app-glass-dialog[open] { animation: none; }
+}

@@ -1,0 +1,55 @@
+/* Stable subject and semantic colors are independent of the interface accent. */
+.app {
+  --subject-1: #83aff1; --subject-2: #baa1e9; --subject-3: #73c8af;
+  --subject-4: #dfba78; --subject-5: #e09cb4; --subject-6: #80c1d2;
+  --success: #73c8af; --warning: #dfba78; --danger: #ed9fa8;
+}
+.app.light {
+  --subject-1: #315fa3; --subject-2: #7541a2; --subject-3: #19725c;
+  --subject-4: #805b12; --subject-5: #a23b62; --subject-6: #1b6b80;
+  --success: #19725c; --warning: #805b12; --danger: #a33247;
+}
+.app .error { color: var(--danger) !important; }
+.app .v22-strong { color: var(--success); }
+.app .v22-average { color: var(--warning); }
+.app .v22-weak { color: var(--danger); }
+.appearance-settings { display: grid; gap: 14px; min-width: 0; }
+.appearance-settings h3 { margin: 0; }
+.appearance-settings p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.appearance-settings .glass-settings { display: grid; gap: 12px; margin: 0; padding-top: 14px; border-top: 1px solid var(--border); min-width: 0; }
+.appearance-more { min-width: 0; border-block: 1px solid var(--border); }
+.appearance-disclosure + .appearance-disclosure { border-top: 1px solid var(--border); }
+.appearance-disclosure > summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 42px; padding: 6px 2px; font-size: 13px; font-weight: 650; list-style: none; cursor: pointer; }
+.appearance-disclosure > summary::-webkit-details-marker { display: none; }
+.appearance-disclosure > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px; }
+.appearance-disclosure > summary svg { flex: none; color: var(--muted); }
+.appearance-disclosure[open] > summary svg { rotate: 180deg; }
+.appearance-disclosure-body { display: grid; gap: 10px; min-width: 0; padding: 0 2px 13px; }
+.appearance-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.appearance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr)); gap: 12px; }
+.appearance-grid label { display: grid; gap: 7px; color: var(--muted); font-size: 12px; min-width: 0; }
+.appearance-grid select { width: 100%; }
+.appearance-accents { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.appearance-accents > span { flex-basis: 100%; color: var(--muted); font-size: 12px; }
+.appearance-accents > button { border: 1px solid var(--border); background: var(--surface2); color: var(--text); display: flex; gap: 8px; align-items: center; padding: 10px; border-radius: 10px; text-transform: capitalize; font-size: 12px; }
+.appearance-accents > button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.appearance-accents button > span { width: 13px; height: 13px; border-radius: 50%; }
+.appearance-custom { display: inline-flex; gap: 10px; align-items: center; justify-self: start; color: var(--muted); font-size: 12px; }
+.app .appearance-custom input[type="color"] { width: 46px; height: 36px; padding: 3px; cursor: pointer; }
+.appearance-chart-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.appearance-chart-preview { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface2); }
+.appearance-chart-bar { height: 10px; border-radius: 999px; background: linear-gradient(90deg, var(--study-week-blue) 75%, var(--study-week-extra) 75%); }
+.appearance-chart-preview .study-week-legend { margin: 0; }
+.appearance-save { display: flex; gap: 10px; }
+.appearance-save > input { min-width: 0; flex: 1; }
+.appearance-saved { display: flex; flex-wrap: wrap; gap: 8px; }
+.appearance-saved > div { display: flex; gap: 4px; min-width: 0; max-width: 100%; }
+.appearance-saved .secondary { min-width: 0; overflow-wrap: anywhere; }
+.analytics-detail { min-width: 0; }
+@media (max-width: 600px) {
+  .appearance-save { flex-wrap: wrap; }
+}
+
+.app .brandicon { box-shadow: 0 4px 14px #0002; }
+.app .p5-track span { background: var(--accent); }
+.app .p5c-tip { background: var(--solid-surface); color: var(--text); border-color: var(--border); }

@@ -1,0 +1,130 @@
+.app[data-navigation="glass"] {
+  --glass-nav-bottom: max(12px, env(safe-area-inset-bottom));
+  --glass-nav-height: clamp(46px, 13vw, 52px);
+  --glass-nav-space: calc(var(--glass-nav-height) + var(--glass-nav-bottom) + 10px);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.app[data-navigation="glass"] > main > .content {
+  padding-block-end: var(--glass-nav-space);
+}
+
+.app[data-navigation="glass"] .focus-widget.study-floating-timer {
+  bottom: var(--glass-nav-space);
+}
+
+.glass-nav {
+  --nav-rim: rgb(255 255 255 / 48%);
+  --nav-fill: var(--side);
+  --nav-active: color-mix(in srgb, var(--accent) 23%, var(--surface2));
+  --nav-blur: max(4px, var(--glass-blur));
+  position: fixed;
+  z-index: 90;
+  bottom: var(--glass-nav-bottom);
+  inset-inline: 0;
+  margin-inline: auto;
+  width: min(424px, calc(100% - 20px));
+  height: var(--glass-nav-height);
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) minmax(36px, 1.22fr);
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--nav-rim);
+  border-radius: 999px;
+  background: linear-gradient(170deg, #ffffff36, transparent 38%, #ffffff13 82%, #ffffff29), var(--nav-fill);
+  box-shadow: 0 10px 30px #0004, inset 0 1px 2px #fff8, inset 0 -1px 2px #fff4;
+  backdrop-filter: blur(var(--nav-blur)) saturate(155%);
+}
+
+.app.light .glass-nav {
+  --nav-rim: rgb(255 255 255 / 86%);
+}
+
+.glass-nav > button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.glass-nav > button:enabled:hover { background-color: var(--accentbg); }
+.glass-nav > button > svg {
+  width: clamp(16px, 4.4vw, 18px);
+  height: clamp(16px, 4.4vw, 18px);
+}
+.glass-nav > button[aria-current="page"] {
+  background-color: var(--nav-active);
+  box-shadow: inset 0 1px 1px #ffffff55, 0 2px 5px #0002;
+}
+.glass-nav > button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.glass-nav > button::before {
+  content: attr(data-nav-label);
+  position: absolute;
+  bottom: calc(100% + 9px);
+  inset-inline-start: 50%;
+  translate: -50% 3px;
+  z-index: 2;
+  padding: 5px 8px;
+  border: 1px solid var(--chart-tooltip-border, var(--border));
+  border-radius: 8px;
+  background: var(--glass-reflection), var(--solid-surface);
+  color: var(--text);
+  box-shadow: var(--glass-elevation);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.35;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 120ms ease, translate 120ms ease;
+}
+.glass-nav > button:first-child::before { inset-inline-start: 0; translate: 0 3px; }
+.glass-nav > button:last-child::before { inset-inline: auto 0; translate: 0 3px; }
+.glass-nav > button:focus-visible::before { opacity: 1; visibility: visible; }
+@media (any-hover: hover) {
+  .glass-nav > button:hover::before { opacity: 1; visibility: visible; }
+}
+
+.glass-nav-theme-track {
+  display: flex;
+  align-items: center;
+  width: 34px;
+  height: 22px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--nav-active);
+}
+.glass-nav-theme-track > span {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--glass-sidebar-base);
+  box-shadow: 0 1px 3px #0004;
+}
+.glass-nav-theme[aria-checked="true"] .glass-nav-theme-track { justify-content: flex-end; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-nav > button, .glass-nav > button::before { transition: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .app .glass-nav {
+    --nav-fill: var(--glass-sidebar-base);
+    backdrop-filter: none;
+  }
+}
